@@ -4,5 +4,10 @@ install:
 run-brain-games:
 	uv run brain-games
 
-build:
-	uv tool install dist/*.whl
+rebuild:
+	# remove deprecated build archive .dist/
+	rm -rf dist/
+	# rebuild new *.whl with updated src/code 
+	uv build
+	# reinstall new build into OS
+	uv tool install --reinstall dist/*.whl
