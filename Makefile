@@ -11,3 +11,6 @@ rebuild:
 	uv build
 	# reinstall new build into OS
 	uv tool install --reinstall dist/*.whl
+
+lint:
+    uv run ruff check src
