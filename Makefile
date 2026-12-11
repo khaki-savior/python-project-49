@@ -13,4 +13,4 @@ rebuild:
 	uv tool install --reinstall dist/*.whl
 
 lint:
-    uv run ruff check src
+	uv run ruff check src
