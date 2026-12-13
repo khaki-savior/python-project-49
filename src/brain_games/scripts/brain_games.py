@@ -1,12 +1,9 @@
-from brain_games.cli import welcome_user
+from brain_games.engine import run_game_loop
 
 
 def main() -> None:
-    '''
-    Main game loop
-    '''
-    print("Hello from brain-games!")
-    welcome_user()
+    run_game_loop()
+# ---------------------------------------------------------
 
 
 if __name__ == "__main__":
