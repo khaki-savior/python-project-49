@@ -1,3 +1,7 @@
+from random import randint
+
+import prompt
+
 RULE = 'Answer "yes" if the number is even, otherwise answer "no".'
 
 
@@ -10,3 +14,28 @@ def is_even(num_to_check):
         even_flag = True
     
     return even_flag
+
+# ---------------------------------------------
+
+
+def play_even(win_count: int, rounds=3):
+    for _ in range(rounds):
+        this_round_num = randint(1, 10000)
+        this_round_num_even = is_even(this_round_num)
+        print(f"Question {this_round_num}")
+
+        if this_round_num_even == (
+            True if prompt.string("Your answer: ") == "yes" else False
+        ):
+            win_count += 1
+        else:
+            break
+
+        is_victory = win_count == 3 
+    return win_count, is_victory
+
+# ---------------------------------------------
+
+
+if __name__ == "__main__":
+    play_even()

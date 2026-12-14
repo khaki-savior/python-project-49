@@ -1,9 +1,6 @@
-from random import randint
-
-import prompt
 
 from brain_games.cli import welcome_user
-from brain_games.scripts.brain_even import RULE, is_even
+from brain_games.scripts.brain_even import RULE, play_even
 
 # ---------------------------------------------------------
 
@@ -38,26 +35,19 @@ def run_game_loop():
     game_stats["user_name"] = welcome_user()
     print(RULE)
 
-    for _ in range(1, 4):
-        this_round_num = randint(1, 10000)
-        this_round_num_even = is_even(this_round_num)
-        print(f"Question {this_round_num}")
+    (
+        game_stats["win_count"], 
+        game_stats["is_victory"]
+    ) = play_even(game_stats["win_count"])
 
-        if this_round_num_even == (
-            True if prompt.string("Your answer: ") == "yes" else False
-        ):
-            game_stats["win_count"] += 1
-        else:
-            game_stats["game_over"] = True
-            break
-
-        game_stats["is_victory"] = game_stats["win_count"] == 3 
-
-    if game_stats["game_over"] == True or game_stats["win_count"] == 3:
-        show_game_outro(
-            game_stats["user_name"],
-            game_stats["is_victory"],
-            game_stats["win_count"],
+    show_game_outro(
+        game_stats["user_name"],
+        game_stats["is_victory"],
+        game_stats["win_count"],
         )
 
 # ---------------------------------------------------------
+
+
+if __name__ == "__main__":
+    run_game_loop()
