@@ -36,6 +36,7 @@ def run_game_loop():
     print(RULE)
 
     (
+        game_stats["is_victory"],
         game_stats["win_count"], 
         game_stats["is_victory"]
     ) = play_even(game_stats["win_count"])
