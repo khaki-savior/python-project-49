@@ -18,7 +18,7 @@ def is_even(num_to_check):
 # ---------------------------------------------
 
 
-def play_even(is_victory: bool, win_count = 0, rounds = 3):
+def play_even(is_victory = False, win_count = 0, rounds = 3):
     for _ in range(rounds):
         this_round_num = randint(1, 10000)
         this_round_num_even = is_even(this_round_num)
@@ -32,7 +32,7 @@ def play_even(is_victory: bool, win_count = 0, rounds = 3):
             break
 
     is_victory = win_count == 3 
-    return win_count, is_victory
+    return is_victory, win_count, 
 
 # ---------------------------------------------
 
