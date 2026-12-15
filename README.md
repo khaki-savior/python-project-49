@@ -14,11 +14,13 @@
 ## Установка
 
 <!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+[![asciicast](https://asciinema.org/a/8vowgaHDSjH1f5XC.svg)](https://asciinema.org/a/8vowgaHDSjH1f5XC)
 
 ```bash
 git clone https://github.com/khaki-savior/python-project-49.git
 cd python-project-49
 ```
+
 
 ## Использование
 
