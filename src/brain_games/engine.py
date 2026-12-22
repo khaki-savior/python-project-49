@@ -59,7 +59,14 @@ def run_game_loop(rounds = 3):
         print(SUBGAMES[chosen_subgame]["rule"])
         for _ in range(rounds):
             game_stats = call_subgame(game_stats, chosen_subgame)
-            game_stats["is_victory"] = game_stats["win_count"] == game_stats["rounds_to_win"]
+
+            if game_stats["game_over"]: 
+                break 
+            
+            game_stats = {
+            **game_stats,
+            "is_victory": game_stats["win_count"] == game_stats["rounds_to_win"],
+            }
 
     show_game_outro(
         game_stats["user_name"],
