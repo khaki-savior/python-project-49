@@ -1,7 +1,5 @@
-import random
-from random import randint
-
-import prompt
+import random, prompt
+from random import randint 
 
 RULE_CAIC = 'What is the result of the expression?'
 
@@ -9,7 +7,7 @@ RULE_CAIC = 'What is the result of the expression?'
 def play_calc(is_victory=False, win_count=0, rounds=3):
     for _ in range(rounds):
         a, b = randint(1, 100), randint(1, 100)
-        sign = random.choice("+", "-", "*")
+        sign = random.choice(["+", "-", "*"])
         print(f"Question: {a}{sign}{b}")
 
         if sign == "+":
