@@ -18,21 +18,25 @@ def is_even(num_to_check):
 # ---------------------------------------------
 
 
-def play_even(is_victory=False, win_count=0, rounds=3):
-    for _ in range(rounds):
-        this_round_num = randint(1, 10000)
-        this_round_num_even = is_even(this_round_num)
-        print(f"Question {this_round_num}")
+def play_even(game_stats):
+    this_round_num = randint(1, 10000)
+    result = is_even(this_round_num)
+    print(f"Question {this_round_num}")
 
-        if this_round_num_even == (
-            True if prompt.string("Your answer: ") == "yes" else False
-        ):
-            win_count += 1
-        else:
-            break
-
-    is_victory = win_count == 3 
-    return is_victory, win_count, 
+    if result == (
+        True if prompt.string("Your answer: ") == "yes" else False
+    ):
+        new_win_count = game_stats["win_count"] + 1
+        return {
+        **game_stats,
+        "win_count": new_win_count,
+        "is_victory": new_win_count == game_stats["rounds_to_win"],
+            }
+    else:
+        return {
+            **game_stats,
+            "game_over": True,
+                } 
 
 # ---------------------------------------------
 
