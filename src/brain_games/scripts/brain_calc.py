@@ -1,12 +1,13 @@
-import random, prompt
-from random import randint 
+from random import randint, choice
 
-RULE_CALC = 'What is the result of the expression?'
+import prompt
+
+RULE_CALC = "What is the result of the expression?"
 
 
 def play_calc(game_stats):
     a, b = randint(1, 100), randint(1, 100)
-    sign = random.choice(["+", "-", "*"])
+    sign = choice(["+", "-", "*"])
     print(f"Question: {a}{sign}{b}")
 
     if sign == "+":
@@ -30,6 +31,7 @@ def play_calc(game_stats):
             **game_stats,
             "game_over": True,
         }
+
 
 # ---------------------------------------------
 
