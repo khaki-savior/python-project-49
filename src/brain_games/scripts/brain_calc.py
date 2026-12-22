@@ -18,13 +18,18 @@ def play_calc(game_stats):
     elif sign == "*":
         result = str(a * b)
 
-        if result == prompt.string("Your answer: "):
-            win_count += 1
-        else:
-            break
-
-    is_victory = win_count == 3 
-    return is_victory, win_count, 
+    if result == prompt.string("Your answer: "):
+        new_win_count = game_stats["win_count"] + 1
+        return {
+            **game_stats,
+            "win_count": new_win_count,
+            "is_victory": new_win_count == game_stats["rounds_to_win"],
+        }
+    else:
+        return {
+            **game_stats,
+            "game_over": True,
+        }
 
 # ---------------------------------------------
 
