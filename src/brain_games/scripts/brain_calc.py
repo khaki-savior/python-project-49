@@ -1,7 +1,7 @@
 import random, prompt
 from random import randint 
 
-RULE_CAIC = 'What is the result of the expression?'
+RULE_CALC = 'What is the result of the expression?'
 
 
 def play_calc(game_stats):
