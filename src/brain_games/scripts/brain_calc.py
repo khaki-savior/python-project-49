@@ -1,11 +1,22 @@
-from random import randint, choice
+from random import choice, randint
 
 import prompt
 
 RULE_CALC = "What is the result of the expression?"
 
 
-def play_calc(game_stats):
+def play_calc(
+    game_stats=None,
+):
+    if game_stats is None:
+        game_stats = {
+            "is_victory": False,
+            "win_count": 0,
+            "user_name": "",
+            "current_game": "even",
+            "game_over": False,
+            "rounds_to_win": 3,
+        }
     a, b = randint(1, 100), randint(1, 100)
     sign = choice(["+", "-", "*"])
     print(f"Question: {a}{sign}{b}")

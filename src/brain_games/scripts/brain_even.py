@@ -18,7 +18,18 @@ def is_even(num_to_check):
 # ---------------------------------------------
 
 
-def play_even(game_stats):
+def play_even(
+    game_stats=None,
+):
+    if game_stats is None:
+        game_stats = {
+            "is_victory": False,
+            "win_count": 0,
+            "user_name": "",
+            "current_game": "even",
+            "game_over": False,
+            "rounds_to_win": 3,
+        }
     this_round_num = randint(1, 10000)
     result = is_even(this_round_num)
     print(f"Question {this_round_num}")
