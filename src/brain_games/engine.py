@@ -1,6 +1,6 @@
 
 from brain_games.cli import welcome_user
-from brain_games.scripts.brain_even import RULE, play_even
+from brain_games.scripts.brain_even import RULE_EVEN, play_even
 
 # ---------------------------------------------------------
 

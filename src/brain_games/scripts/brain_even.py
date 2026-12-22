@@ -2,7 +2,7 @@ from random import randint
 
 import prompt
 
-RULE = 'Answer "yes" if the number is even, otherwise answer "no".'
+RULE_EVEN = 'Answer "yes" if the number is even, otherwise answer "no".'
 
 
 def is_even(num_to_check):
